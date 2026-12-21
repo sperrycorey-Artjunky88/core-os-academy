@@ -1,0 +1,41 @@
+name: Decode binary assets
+on:
+  push:
+    branches: [main]
+    paths: ["_b64/**", ".github/workflows/decode-binaries.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and decode PNG, ICO and ZIP files
+        run: |
+          set -euo pipefail
+          mkdir -p previews
+          # whole base64 files
+          find _b64 -type f -name '*.b64' | while read -r f; do
+            out="${f#_b64/}"; out="${out%.b64}"
+            mkdir -p "$(dirname "$out")"
+            base64 -d "$f" > "$out"
+          done
+          # chunked base64 files
+          for base in coreos-widgets-showcase.png CoreOS-Tutor-Widgets.zip; do
+            if ls _b64/parts/$base.b64.part* >/dev/null 2>&1; then
+              if [ "$base" = "coreos-widgets-showcase.png" ]; then out="previews/$base"; else out="$base"; fi
+              cat $(ls _b64/parts/$base.b64.part* | sort) | base64 -d > "$out"
+            fi
+          done
+          file favicon.ico previews/*.png
+          unzip -tq CoreOS-Tutor-Widgets.zip
+          md5sum favicon.ico CoreOS-Tutor-Widgets.zip previews/coreos-widgets-showcase.png
+      - name: Commit decoded binaries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add favicon.ico CoreOS-Tutor-Widgets.zip previews
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "Decode binary assets (PNG, ICO, ZIP) [skip ci]"
+          git push
