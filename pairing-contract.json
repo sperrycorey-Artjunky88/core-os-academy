@@ -1,0 +1,525 @@
+{
+  "schema": "core-os-pairing-v1",
+  "owner": "Tutor",
+  "lane": "onboarding and education",
+  "challenge": "Core-OS / AI of the Year, Dec 21, 2026",
+  "modules": [
+    {
+      "id": "coreos-quickstart",
+      "name": "Core-OS Quickstart",
+      "kind": "widget",
+      "folder": "coreos-quickstart",
+      "accent": "blue",
+      "route": "coreos://onboarding",
+      "webEmbedId": "coreos-quickstart",
+      "sizes": [
+        "small",
+        "medium",
+        "large",
+        "extraLarge",
+        "lockScreen.circular",
+        "lockScreen.rectangular",
+        "lockScreen.inline"
+      ],
+      "interactions": {
+        "toggle": "tap a step row to check or uncheck it",
+        "next": "check off the next open step",
+        "view": "show a stage (large chips, medium Stage button)",
+        "reset": "clear progress (large only)"
+      }
+    },
+    {
+      "id": "coreos-lane-map",
+      "name": "Core-OS Lane Map",
+      "kind": "widget",
+      "folder": "coreos-lane-map",
+      "accent": "teal",
+      "route": "coreos://lanes",
+      "webEmbedId": "coreos-lane-map",
+      "sizes": [
+        "small",
+        "medium",
+        "large",
+        "extraLarge",
+        "lockScreen.circular",
+        "lockScreen.rectangular",
+        "lockScreen.inline"
+      ],
+      "interactions": {
+        "next": "next bot",
+        "prev": "previous bot",
+        "toggleView": "switch Lanes and Handoffs",
+        "setView": "choose lanes or handoff"
+      }
+    },
+    {
+      "id": "coreos-prompt-coach",
+      "name": "Core-OS Prompt Coach",
+      "kind": "widget",
+      "folder": "coreos-prompt-coach",
+      "accent": "orange",
+      "route": "coreos://prompt-coach",
+      "webEmbedId": "coreos-prompt-coach",
+      "sizes": [
+        "small",
+        "medium",
+        "large",
+        "extraLarge",
+        "lockScreen.circular",
+        "lockScreen.rectangular",
+        "lockScreen.inline"
+      ],
+      "interactions": {
+        "flip": "toggle vague and specific example",
+        "pick": "choose formula part",
+        "nextPart": "next formula part",
+        "check": "tick a checklist item",
+        "reset": "clear checklist"
+      }
+    },
+    {
+      "id": "coreos-pattern-lab",
+      "name": "Core-OS Pattern Lab",
+      "kind": "widget",
+      "folder": "coreos-pattern-lab",
+      "accent": "purple",
+      "route": "coreos://patterns",
+      "webEmbedId": "coreos-pattern-lab",
+      "sizes": [
+        "small",
+        "medium",
+        "large",
+        "extraLarge",
+        "lockScreen.circular",
+        "lockScreen.rectangular",
+        "lockScreen.inline"
+      ],
+      "interactions": {
+        "next": "next pattern",
+        "prev": "previous pattern",
+        "jump": "go to a pattern"
+      }
+    }
+  ],
+  "progressState": {
+    "storage": "Each Claude widget keeps its own state on the iPhone. There is no documented way for a Claude widget to read another app's or web page's storage, so sharing is a convention the app and webpage implement, not an automatic sync.",
+    "schema": {
+      "version": 1,
+      "updatedAt": "ISO 8601 timestamp with offset",
+      "quickstart": {
+        "done": [
+          "step id"
+        ],
+        "view": "stage index 0-3 or null"
+      },
+      "laneMap": {
+        "bot": "bot id",
+        "view": "lanes | handoff"
+      },
+      "promptCoach": {
+        "part": "formula part id",
+        "specific": "boolean",
+        "checked": [
+          "formula part id"
+        ]
+      },
+      "patternLab": {
+        "step": "pattern id"
+      }
+    },
+    "example": {
+      "version": 1,
+      "updatedAt": "2026-12-21T11:00:00-06:00",
+      "quickstart": {
+        "done": [
+          "basics.hired",
+          "basics.memory"
+        ],
+        "view": null
+      },
+      "laneMap": {
+        "bot": "kepler",
+        "view": "lanes"
+      },
+      "promptCoach": {
+        "part": "job",
+        "specific": false,
+        "checked": [
+          "job"
+        ]
+      },
+      "patternLab": {
+        "step": "orchestration"
+      }
+    },
+    "quickstartSteps": [
+      {
+        "stage": "basics",
+        "id": "basics.hired",
+        "label": "Bot as a hired person"
+      },
+      {
+        "stage": "basics",
+        "id": "basics.memory",
+        "label": "Memory"
+      },
+      {
+        "stage": "basics",
+        "id": "basics.routines",
+        "label": "Routines"
+      },
+      {
+        "stage": "basics",
+        "id": "basics.connectors",
+        "label": "Connectors"
+      },
+      {
+        "stage": "lanes",
+        "id": "lanes.owns",
+        "label": "One lane per bot"
+      },
+      {
+        "stage": "lanes",
+        "id": "lanes.not",
+        "label": "Write the not-lines"
+      },
+      {
+        "stage": "lanes",
+        "id": "lanes.trigger",
+        "label": "Handoff triggers"
+      },
+      {
+        "stage": "advanced",
+        "id": "advanced.orchestration",
+        "label": "Multi-step orchestration"
+      },
+      {
+        "stage": "advanced",
+        "id": "advanced.parallel",
+        "label": "Parallel lanes"
+      },
+      {
+        "stage": "advanced",
+        "id": "advanced.fallback",
+        "label": "Escalation & fallback"
+      },
+      {
+        "stage": "advanced",
+        "id": "advanced.context",
+        "label": "Context passing"
+      },
+      {
+        "stage": "chain",
+        "id": "chain.pick",
+        "label": "Pick a real job"
+      },
+      {
+        "stage": "chain",
+        "id": "chain.run",
+        "label": "Run the chain"
+      },
+      {
+        "stage": "chain",
+        "id": "chain.approve",
+        "label": "Approve at the checkpoint"
+      }
+    ],
+    "stages": [
+      {
+        "index": 0,
+        "id": "basics",
+        "name": "Four Basics"
+      },
+      {
+        "index": 1,
+        "id": "lanes",
+        "name": "Lanes & Handoffs"
+      },
+      {
+        "index": 2,
+        "id": "advanced",
+        "name": "Advanced Patterns"
+      },
+      {
+        "index": 3,
+        "id": "chain",
+        "name": "Live Multi-Bot Chain"
+      }
+    ],
+    "promptFormula": [
+      "job",
+      "output",
+      "timing",
+      "limits",
+      "lane"
+    ],
+    "patterns": [
+      "orchestration",
+      "parallel",
+      "fallback",
+      "context"
+    ]
+  },
+  "botLaneRegistry": [
+    {
+      "id": "kepler",
+      "name": "Kepler",
+      "lane": "Inbox & calendar",
+      "job": "Inbox and calendar: daily digests, reply drafts, meeting prep, Serenity's school brief.",
+      "boundary": "Never sends. Does not run home routines."
+    },
+    {
+      "id": "hearth",
+      "name": "Hearth",
+      "lane": "Home & family",
+      "job": "Home and family execution: packing, Serenity schedule changes, Rocky care, household routines.",
+      "boundary": "Does not read the inbox."
+    },
+    {
+      "id": "relay",
+      "name": "Relay",
+      "lane": "Reminders & handoffs",
+      "job": "Turns approved plans into reminders, checklists, and handoffs.",
+      "boundary": "No inbox or creative ownership."
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "lane": "Content & creative",
+      "job": "Content and creative: drafts, visuals, and short-form pieces.",
+      "boundary": "Nothing publishes or sends without Corey's explicit OK."
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "lane": "Research & briefings",
+      "job": "Research and briefings: recurring digests on topics Corey cares about.",
+      "boundary": "No daily routine or inbox ownership."
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "lane": "Social & video scan",
+      "job": "Scans social media and video on X, Reddit, and YouTube.",
+      "boundary": "No posting or engagement without approval."
+    },
+    {
+      "id": "metrics",
+      "name": "Metrics",
+      "lane": "Numbers & reports",
+      "job": "Weekly numbers snapshots from connected accounts or sheets.",
+      "boundary": "Numbers only. Reports to Corey."
+    },
+    {
+      "id": "venture",
+      "name": "Venture",
+      "lane": "Side ideas",
+      "job": "Low-cost side ideas for Corey to approve or kill.",
+      "boundary": "Never spends, registers, or contacts anyone without approval."
+    },
+    {
+      "id": "brick",
+      "name": "Brick",
+      "lane": "iOS widget builder",
+      "job": "Builds SwiftUI iOS widgets.",
+      "boundary": "Builds SwiftUI iOS widgets."
+    },
+    {
+      "id": "tutor",
+      "name": "Tutor",
+      "lane": "Onboarding & education",
+      "job": "Onboarding and education: walks Corey through Grok Bots from the basics up.",
+      "boundary": "No execution authority over other bots or accounts."
+    }
+  ],
+  "handoffTriggers": [
+    {
+      "from": "kepler",
+      "when": "an approved plan needs reminders or a checklist",
+      "to": "relay",
+      "text": "When an approved plan needs reminders or a checklist, pass to Relay."
+    },
+    {
+      "from": "hearth",
+      "when": "home news arrives by email",
+      "to": "kepler",
+      "text": "When home news arrives by email, Kepler reads it; Hearth acts on the plan."
+    },
+    {
+      "from": "relay",
+      "when": "a reminder needs a draft or a visual",
+      "to": "kepler|forge",
+      "text": "When a reminder needs a draft or a visual, the owner stays Kepler or Forge."
+    },
+    {
+      "from": "forge",
+      "when": "a piece is drafted",
+      "to": "corey",
+      "text": "When a piece is drafted, pass it to Corey for the OK before anything goes out."
+    },
+    {
+      "from": "atlas",
+      "when": "a topic lives on X, Reddit, or YouTube",
+      "to": "pulse",
+      "text": "When a topic lives on X, Reddit, or YouTube, pass the scan to Pulse."
+    },
+    {
+      "from": "pulse",
+      "when": "a find needs deeper web research",
+      "to": "atlas",
+      "text": "When a find needs deeper web research, pass it to Atlas."
+    },
+    {
+      "from": "metrics",
+      "when": "the numbers need a written story",
+      "to": "corey",
+      "text": "When the numbers need a written story, pass to Corey to assign it."
+    },
+    {
+      "from": "venture",
+      "when": "an idea needs research",
+      "to": "atlas",
+      "text": "When an idea needs research, pass the question to Atlas."
+    },
+    {
+      "from": "brick",
+      "when": "a widget needs teaching copy",
+      "to": "tutor",
+      "text": "When a widget needs teaching copy, pass the lesson text to Tutor."
+    },
+    {
+      "from": "tutor",
+      "when": "a lesson turns into real work",
+      "to": "corey",
+      "text": "When a lesson turns into real work, Corey hands it to the bot that owns it."
+    }
+  ],
+  "handoffNote": "Job and boundary lines come from each bot's saved description as given to Tutor. The when-X-pass-to-Y lines are teaching examples written by Tutor from those lanes; they are not quotes from the bots' saved descriptions.",
+  "routes": [
+    {
+      "route": "coreos://onboarding",
+      "module": "coreos-quickstart",
+      "opens": "Quickstart at the current stage"
+    },
+    {
+      "route": "coreos://onboarding/basics",
+      "module": "coreos-quickstart",
+      "opens": "Stage 1 Four Basics"
+    },
+    {
+      "route": "coreos://onboarding/lanes",
+      "module": "coreos-quickstart",
+      "opens": "Stage 2 Lanes & Handoffs"
+    },
+    {
+      "route": "coreos://onboarding/advanced",
+      "module": "coreos-quickstart",
+      "opens": "Stage 3 Advanced Patterns"
+    },
+    {
+      "route": "coreos://onboarding/chain",
+      "module": "coreos-quickstart",
+      "opens": "Stage 4 Live Multi-Bot Chain"
+    },
+    {
+      "route": "coreos://onboarding/step/{stepId}",
+      "module": "coreos-quickstart",
+      "opens": "The stage that holds stepId"
+    },
+    {
+      "route": "coreos://lanes",
+      "module": "coreos-lane-map",
+      "opens": "Lane Map, lane view"
+    },
+    {
+      "route": "coreos://lanes/{botId}",
+      "module": "coreos-lane-map",
+      "opens": "Lane view for one bot"
+    },
+    {
+      "route": "coreos://lanes/{botId}/handoff",
+      "module": "coreos-lane-map",
+      "opens": "Handoff view for one bot"
+    },
+    {
+      "route": "coreos://prompt-coach",
+      "module": "coreos-prompt-coach",
+      "opens": "Prompt Coach"
+    },
+    {
+      "route": "coreos://prompt-coach/{partId}",
+      "module": "coreos-prompt-coach",
+      "opens": "One formula part: job, output, timing, limits, lane"
+    },
+    {
+      "route": "coreos://patterns",
+      "module": "coreos-pattern-lab",
+      "opens": "Pattern Lab at pattern 1"
+    },
+    {
+      "route": "coreos://patterns/{patternId}",
+      "module": "coreos-pattern-lab",
+      "opens": "orchestration, parallel, fallback, or context"
+    }
+  ],
+  "routeNote": "coreos:// is a naming scheme for Forge's webpage and Relay's app to agree on. Claude Home Screen widgets cannot be deep-linked from outside as far as the local spec and READMEs document, so the widgets do not open these routes themselves.",
+  "webEmbed": {
+    "showcase": "preview.html",
+    "modules": [
+      {
+        "id": "coreos-quickstart",
+        "anchor": "#coreos-quickstart",
+        "suggestedHeight": {
+          "small": 162,
+          "medium": 162,
+          "large": 358
+        }
+      },
+      {
+        "id": "coreos-lane-map",
+        "anchor": "#coreos-lane-map",
+        "suggestedHeight": {
+          "small": 162,
+          "medium": 162,
+          "large": 358
+        }
+      },
+      {
+        "id": "coreos-prompt-coach",
+        "anchor": "#coreos-prompt-coach",
+        "suggestedHeight": {
+          "small": 162,
+          "medium": 162,
+          "large": 358
+        }
+      },
+      {
+        "id": "coreos-pattern-lab",
+        "anchor": "#coreos-pattern-lab",
+        "suggestedHeight": {
+          "small": 162,
+          "medium": 162,
+          "large": 358
+        }
+      }
+    ],
+    "iframeExample": "<iframe src=\"preview.html#coreos-quickstart\" width=\"390\" height=\"420\" style=\"border:0\" title=\"Core-OS Quickstart\"></iframe>",
+    "queryParams": {
+      "module": "?module=coreos-lane-map",
+      "size": "&size=small|medium|large",
+      "theme": "&theme=light|dark|tinted"
+    },
+    "themes": [
+      "light",
+      "dark",
+      "tinted"
+    ],
+    "assets": [
+      "previews/coreos-widgets-showcase.png",
+      "previews/coreos-quickstart-dark.png",
+      "previews/coreos-lane-map-dark.png",
+      "previews/coreos-prompt-coach-dark.png",
+      "previews/coreos-pattern-lab-dark.png"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Core-OS Quickstart",
+  "prompt": "A four stage Core-OS onboarding tracker: Four Basics, Lanes and Handoffs, Advanced Patterns, and Live Multi-Bot Chain. Tap a step to check it off, see progress, and read the next-step tip.",
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [],
+  "about": {
+    "summary": "Four-stage Core-OS onboarding progress with tap-to-check steps and a next-step tip.",
+    "tags": [
+      "onboarding",
+      "education",
+      "checklist"
+    ],
+    "sizes": {
+      "small": "Progress ring, current stage, and stage chips.",
+      "medium": "Progress ring beside the current stage steps and tip.",
+      "large": "Ring, stage chips, step list, next-step tip, and check button.",
+      "extraLarge": "Same as large.",
+      "lockScreen": "A steps gauge, stage with next step, or one line."
+    },
+    "setup": [],
+    "data": "Nothing leaves your iPhone. Progress stays in the widget's own state."
+  }
+}

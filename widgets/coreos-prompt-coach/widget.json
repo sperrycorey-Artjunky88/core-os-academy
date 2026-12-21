@@ -1,0 +1,26 @@
+{
+  "name": "Core-OS Prompt Coach",
+  "prompt": "Teaches the prompt formula Job, Output, Timing, Limits, Lane. Tap the example to flip between vague and specific wording, tap a part to switch, and tick the five point checklist.",
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [],
+  "about": {
+    "summary": "Prompt formula coach with vague versus specific examples and a five-point checklist.",
+    "tags": [
+      "onboarding",
+      "education",
+      "prompts"
+    ],
+    "sizes": {
+      "small": "Example card for one formula part and letter chips.",
+      "medium": "Formula tabs beside the example card and checklist count.",
+      "large": "Formula tabs, example card, and the five-point checklist.",
+      "extraLarge": "Same as large.",
+      "lockScreen": "Checklist gauge, current part with its specific example, or one line."
+    },
+    "setup": [],
+    "data": "Nothing leaves your iPhone. Progress stays in the widget's own state."
+  }
+}

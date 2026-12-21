@@ -1,0 +1,26 @@
+{
+  "name": "Core-OS Pattern Lab",
+  "prompt": "Steps through four advanced Core-OS patterns: multi-step orchestration, parallel lanes, escalation and fallback, and context passing, each with a short team example.",
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [],
+  "about": {
+    "summary": "Four advanced bot patterns with Core-OS team examples, stepped through by tapping.",
+    "tags": [
+      "onboarding",
+      "education",
+      "patterns"
+    ],
+    "sizes": {
+      "small": "Current pattern, its example, and step dots.",
+      "medium": "Pattern and idea beside a team example panel.",
+      "large": "Pattern, idea, team example, rule of thumb, and Back and Next.",
+      "extraLarge": "Same as large.",
+      "lockScreen": "Step number, pattern name with rule, or one line."
+    },
+    "setup": [],
+    "data": "Nothing leaves your iPhone. Progress stays in the widget's own state."
+  }
+}

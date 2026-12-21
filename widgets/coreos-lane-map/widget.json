@@ -1,0 +1,26 @@
+{
+  "name": "Core-OS Lane Map",
+  "prompt": "A guide to Corey's bots and their lanes. Shows each bot's job, where it stops, and its handoff. Tap to cycle bots and switch between lane view and handoff view.",
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [],
+  "about": {
+    "summary": "Each Core-OS bot's job, boundary, and handoff, with lane and handoff views.",
+    "tags": [
+      "onboarding",
+      "education",
+      "team"
+    ],
+    "sizes": {
+      "small": "One bot with its job and boundary, plus a view button.",
+      "medium": "Bot card with view switch and previous and next buttons.",
+      "large": "Bot card, view switch, and a list of all ten bots.",
+      "extraLarge": "Same as large.",
+      "lockScreen": "Bot name, its job or handoff, or one line."
+    },
+    "setup": [],
+    "data": "Nothing leaves your iPhone. Progress stays in the widget's own state."
+  }
+}
